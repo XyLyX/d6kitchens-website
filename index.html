@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>D6 Kitchens — One Kitchen. Eight Restaurants.</title>
+<meta name="description" content="D6 Kitchens runs eight distinct food brands out of one tightly-run cloud kitchen in Dubai: North Indian, Tibetan, Thai, Middle Eastern, Southeast Asian, Gujarati, catering and private chef.">
+<link rel="canonical" href="https://d6kitchens.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="D6 Kitchens — One Kitchen. Eight Restaurants.">
+<meta property="og:description" content="Eight distinct food brands, one disciplined cloud kitchen in Dubai.">
+<meta property="og:url" content="https://d6kitchens.com/">
+<meta property="og:image" content="https://d6kitchens.com/images/og-d6kitchens.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="D6 Kitchens Insights" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -489,6 +497,18 @@
   .build-copy .brand-link{border-bottom-color:var(--beetroot);}
   .build-copy .brand-link:hover{color:var(--beetroot);}
   .lead-quote span{color:var(--beetroot);}
+
+  /* ---- photography ---- */
+  .hero{
+    background:
+      linear-gradient(90deg, rgba(51,16,46,.96) 0%, rgba(74,25,66,.88) 42%, rgba(74,25,66,.35) 75%, rgba(74,25,66,.15) 100%),
+      url('/images/hero.webp') center/cover no-repeat,
+      var(--brinjal);
+  }
+  @media(max-width:900px){ .hero{background:linear-gradient(180deg, rgba(51,16,46,.92), rgba(74,25,66,.82)), url('/images/hero.webp') center/cover no-repeat, var(--brinjal);} }
+  .docket{padding-top:0; overflow:hidden;}
+  .docket-img{width:calc(100% + 36px); max-width:none; margin:0 -18px 16px; aspect-ratio:4/3; object-fit:cover; height:auto;}
+  .docket::before{z-index:1;}
 </style>
 </head>
 <body>
@@ -575,6 +595,7 @@
     <div class="docket-grid">
 
       <div class="docket docket--chili">
+        <img class="docket-img" src="/images/dilli-6.webp" alt="Butter chicken, papdi chaat, seekh kebabs and butter naan on a brass thali" width="800" height="597" loading="lazy" decoding="async">
         <div class="docket-top"><span>D6-01</span><span class="no">TICKET 0104</span></div>
         <span class="cuisine">North Indian</span>
         <h3>Dilli 6</h3>
@@ -583,6 +604,7 @@
       </div>
 
       <div class="docket docket--turmeric">
+        <img class="docket-img" src="/images/tibetan-affair.webp" alt="Steamed momos in a bamboo basket with a bowl of thukpa and red chilli dip" width="800" height="597" loading="lazy" decoding="async">
         <div class="docket-top"><span>D6-02</span><span class="no">TICKET 0211</span></div>
         <span class="cuisine">Tibetan &amp; Himalayan</span>
         <h3>The Tibetan Affair</h3>
@@ -591,6 +613,7 @@
       </div>
 
       <div class="docket docket--capsicum">
+        <img class="docket-img" src="/images/curry-couture.webp" alt="Indian, Thai and Chinese curries side by side in brass bowls with rice" width="800" height="597" loading="lazy" decoding="async">
         <div class="docket-top"><span>D6-03</span><span class="no">TICKET 0338</span></div>
         <span class="cuisine">Build-Your-Own Curry</span>
         <h3>Curry Couture</h3>
@@ -599,6 +622,7 @@
       </div>
 
       <div class="docket docket--curacao">
+        <img class="docket-img" src="/images/yalla-kebab.webp" alt="Middle Eastern mixed grill with shish tawook, kofta, hummus, toum and pickles" width="800" height="597" loading="lazy" decoding="async">
         <div class="docket-top"><span>D6-04</span><span class="no">TICKET 0452</span></div>
         <span class="cuisine">Middle Eastern Grill</span>
         <h3>Yalla Kebab</h3>
@@ -607,6 +631,7 @@
       </div>
 
       <div class="docket docket--pineapple">
+        <img class="docket-img" src="/images/samsara.webp" alt="Nasi goreng with fried egg, laksa and chicken satay with peanut sauce" width="800" height="597" loading="lazy" decoding="async">
         <div class="docket-top"><span>D6-05</span><span class="no">TICKET 0509</span></div>
         <span class="cuisine">Southeast Asian</span>
         <h3>Samsara</h3>
@@ -615,6 +640,7 @@
       </div>
 
       <div class="docket docket--chili">
+        <img class="docket-img" src="/images/gujraj.webp" alt="Gujarati vegetarian thali with dal, kadhi, sabzis, dhokla, rotli and sweets" width="800" height="597" loading="lazy" decoding="async">
         <div class="docket-top"><span>D6-06</span><span class="no">TICKET 0567</span></div>
         <span class="cuisine">Pure Vegetarian, Satvik</span>
         <h3>Gujraj</h3>
@@ -623,6 +649,7 @@
       </div>
 
       <div class="docket docket--turmeric">
+        <img class="docket-img" src="/images/kilo-kitchen.webp" alt="Catering trays of biryani, butter chicken, dal makhani, palak paneer and rice" width="800" height="597" loading="lazy" decoding="async">
         <div class="docket-top"><span>D6-07</span><span class="no">TICKET 0612</span></div>
         <span class="cuisine">Bulk &amp; Value</span>
         <h3>Kilo Kitchen</h3>
@@ -631,6 +658,7 @@
       </div>
 
       <div class="docket docket--capsicum">
+        <img class="docket-img" src="/images/chef-on-call.webp" alt="A private chef plating a roasted aubergine dish in a home kitchen" width="800" height="597" loading="lazy" decoding="async">
         <div class="docket-top"><span>D6-08</span><span class="no">TICKET 0698</span></div>
         <span class="cuisine">Private Chef Service</span>
         <h3>Chef on Call</h3>
