@@ -461,6 +461,34 @@
   .form-row input, .form-row textarea{background:rgba(255,243,220,.08); border-color:rgba(255,243,220,.2); color:#FFF3DC;}
   .form-note, .foot-bottom .mono, .foot-links{color:#CBAFC2;}
   .foot-links a:hover{color:var(--turmeric);}
+
+  /* ---- NATURE'S KITCHEN PALETTE: one plant pigment per brand ---- */
+  :root{
+    --beetroot:#A4135C; --butterflypea:#2E4BB5; --carrot:#F26B1D; --spinach:#2F7D32; --lime:#6FA21C;
+  }
+  header.nav::after{
+    background:linear-gradient(90deg,var(--chili) 0 12.5%,var(--beetroot) 12.5% 25%,var(--carrot) 25% 37.5%,var(--turmeric) 37.5% 50%,var(--lime) 50% 62.5%,var(--spinach) 62.5% 75%,var(--butterflypea) 75% 87.5%,var(--brinjal) 87.5% 100%);
+  }
+  .docket-grid .docket:nth-child(1){background:#FBD3CF;} .docket-grid .docket:nth-child(1)::before{background:var(--chili);}
+  .docket-grid .docket:nth-child(2){background:#D9E0F7;} .docket-grid .docket:nth-child(2)::before{background:var(--butterflypea);}
+  .docket-grid .docket:nth-child(3){background:#FFF0BF;} .docket-grid .docket:nth-child(3)::before{background:var(--turmeric);}
+  .docket-grid .docket:nth-child(4){background:#E3F0C8;} .docket-grid .docket:nth-child(4)::before{background:var(--lime);}
+  .docket-grid .docket:nth-child(5){background:#FFDCC4;} .docket-grid .docket:nth-child(5)::before{background:var(--carrot);}
+  .docket-grid .docket:nth-child(6){background:#D4ECC7;} .docket-grid .docket:nth-child(6)::before{background:var(--spinach);}
+  .docket-grid .docket:nth-child(7){background:#F7D0E3;} .docket-grid .docket:nth-child(7)::before{background:var(--beetroot);}
+  .docket-grid .docket:nth-child(8){background:#E7D3EA;} .docket-grid .docket:nth-child(8)::before{background:var(--brinjal);}
+  .stat:nth-child(2) b{color:var(--carrot);}
+  .stat:nth-child(3) b{color:var(--spinach);}
+  .stat:nth-child(4) b{color:var(--butterflypea);}
+  /* sourcing: fresh greens */
+  .sourcing{background:#EAF3DC;}
+  .sourcing .section-label, .pillar .mono{color:var(--spinach);}
+  .aromatics{background:#FFF8EC;}
+  /* build: beetroot accents on saffron cream */
+  .build .section-label{color:var(--beetroot);}
+  .build-copy .brand-link{border-bottom-color:var(--beetroot);}
+  .build-copy .brand-link:hover{color:var(--beetroot);}
+  .lead-quote span{color:var(--beetroot);}
 </style>
 </head>
 <body>

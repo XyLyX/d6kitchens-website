@@ -143,7 +143,7 @@ ${ogImage ? `<meta property="og:image" content="${ogImage}">\n` : ''}<link rel="
   a:focus-visible{outline:2px solid var(--turmeric);outline-offset:3px;}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
   header.nav{position:sticky;top:0;z-index:50;background:rgba(255,248,236,0.95);backdrop-filter:blur(8px);}
-  header.nav::after{content:"";display:block;height:4px;background:linear-gradient(90deg,var(--chili) 0 20%,var(--saffron) 20% 40%,var(--turmeric) 40% 60%,var(--coriander) 60% 80%,var(--brinjal) 80% 100%);}
+  header.nav::after{content:"";display:block;height:4px;background:linear-gradient(90deg,#C8102E 0 12.5%,#A4135C 12.5% 25%,#F26B1D 25% 37.5%,#F2A900 37.5% 50%,#6FA21C 50% 62.5%,#2F7D32 62.5% 75%,#2E4BB5 75% 87.5%,#4A1942 87.5% 100%);}
   .nav-inner{max-width:var(--maxw);margin:0 auto;padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;}
   .brandmark{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:600;font-size:20px;text-decoration:none;}
   .brandmark .dot{width:8px;height:8px;border-radius:50%;background:var(--turmeric);}
