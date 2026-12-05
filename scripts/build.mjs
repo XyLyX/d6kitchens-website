@@ -12,13 +12,16 @@ const SRC = path.join(ROOT, '_insights');
 const DIST = path.join(ROOT, 'dist');
 const OUT = path.join(DIST, 'insights');
 // Public files/folders copied to dist/. Add new public assets here (e.g. favicon, robots.txt).
-const PUBLIC = ['index.html', 'images', 'assets', 'favicon.ico', 'favicon.svg', 'robots.txt', '_headers', '_redirects'];
+const PUBLIC = ['index.html', 'llms.txt', 'images', 'assets', 'favicon.ico', 'favicon.svg', 'robots.txt', '_headers', '_redirects'];
 const MEDIA_DIRS = ['images/', 'assets/'];
 const NOW = process.env.BUILD_TIME ? new Date(process.env.BUILD_TIME) : new Date();
 const MIME = { '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.png':'image/png', '.webp':'image/webp', '.gif':'image/gif', '.avif':'image/avif' };
 
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const errors = [];
+const DEFAULT_OG = `${SITE}/images/og-d6kitchens.jpg`;
+const ORG = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'D6 Kitchens', url: `${SITE}/`, logo: `${SITE}/favicon.svg`, email: 'hello@d6kitchens.com', address: { '@type': 'PostalAddress', addressLocality: 'Dubai', addressCountry: 'AE' } };
+const ld = obj => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...obj }).replace(/</g, '\\u003c')}</script>`;
 
 // ---------- parse ----------
 function parseFrontmatter(raw, file) {
@@ -118,7 +121,7 @@ posts.sort((a, b) => b.date - a.date);
 // ---------- templates ----------
 const displayDate = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Dubai' });
 
-const page = ({ title, description, canonical, ogImage, main }) => `<!DOCTYPE html>
+const page = ({ title, description, canonical, ogImage, main, type = 'website', published, modified, jsonld = [] }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -127,10 +130,25 @@ const page = ({ title, description, canonical, ogImage, main }) => `<!DOCTYPE ht
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
 <link rel="alternate" type="application/rss+xml" title="D6 Kitchens Insights" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#4A1942">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="D6 Kitchens">
+<meta name="geo.region" content="AE-DU">
+<meta name="geo.placename" content="Dubai">
+<meta property="og:site_name" content="D6 Kitchens">
+<meta property="og:locale" content="en_AE">
+<meta property="og:type" content="${type}">
+${published ? `<meta property="article:published_time" content="${published}">\n<meta property="article:modified_time" content="${modified || published}">\n` : ''}<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${ogImage || DEFAULT_OG}">
+${jsonld.map(ld).join('\n')}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
-${ogImage ? `<meta property="og:image" content="${ogImage}">\n` : ''}<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta property="og:image" content="${ogImage || DEFAULT_OG}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -231,11 +249,29 @@ fs.writeFileSync(path.join(OUT, 'index.html'), page({
   title: 'Insights — D6 Kitchens',
   description: 'Perspectives on food, hospitality and kitchen operations, plus announcements and milestones from D6 Kitchens.',
   canonical: `${SITE}/insights/`, main: indexMain,
+  jsonld: [
+    { '@type': 'Blog', '@id': `${SITE}/insights/#blog`, name: 'D6 Kitchens Insights', url: `${SITE}/insights/`, publisher: ORG,
+      blogPost: posts.map(p => ({ '@type': 'BlogPosting', headline: p.title, url: p.url, datePublished: p.date.toISOString() })) },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Insights', item: `${SITE}/insights/` } ] },
+  ],
 }));
 for (const p of posts) {
   fs.mkdirSync(path.join(OUT, p.slug), { recursive: true });
   fs.writeFileSync(path.join(OUT, p.slug, 'index.html'), page({
     title: `${p.title} — D6 Kitchens`, description: p.description, canonical: p.url, ogImage: p.image?.url,
+    type: 'article', published: p.date.toISOString(), modified: p.updated ? new Date(p.updated).toISOString() : undefined,
+    jsonld: [
+      { '@type': 'Article', '@id': `${p.url}#article`, headline: p.title, description: p.description, url: p.url,
+        mainEntityOfPage: p.url, image: p.image?.url || DEFAULT_OG, inLanguage: 'en',
+        datePublished: p.date.toISOString(), dateModified: p.updated ? new Date(p.updated).toISOString() : p.date.toISOString(),
+        author: ORG, publisher: ORG, isPartOf: { '@id': `${SITE}/insights/#blog` } },
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: 'Insights', item: `${SITE}/insights/` },
+        { '@type': 'ListItem', position: 3, name: p.title, item: p.url } ] },
+    ],
     main: `<article>
   <time class="meta" datetime="${p.date.toISOString()}">${displayDate(p.date)}</time>
   <h1>${esc(p.title)}</h1>
@@ -255,20 +291,63 @@ const item = p => `    <item>
       <link>${p.url}</link>
       <guid isPermaLink="${p.guid === p.url}">${esc(p.guid)}</guid>
       <pubDate>${p.date.toUTCString()}</pubDate>
+      <dc:creator>D6 Kitchens</dc:creator>
       <description>${esc(p.description)}</description>
       <content:encoded><![CDATA[${(p.image ? `<p><img src="${p.image.url}" alt="${esc(p.image.alt)}"></p>\n` : '') + p.html.replace(/src="\//g, `src="${SITE}/`).replace(/href="\//g, `href="${SITE}/`).replace(/]]>/g, ']]]]><![CDATA[>')}]]></content:encoded>
 ${p.image?.length ? `      <enclosure url="${p.image.url}" length="${p.image.length}" type="${p.image.type}"/>\n` : ''}${p.image ? `      <media:content url="${p.image.url}" medium="image"${p.image.type ? ` type="${p.image.type}"` : ''}/>\n` : ''}    </item>`;
 
 const feed = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/">
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>D6 Kitchens — Insights</title>
     <link>${SITE}/insights/</link>
     <description>Perspectives on food, hospitality and kitchen operations, plus announcements and milestones from D6 Kitchens.</description>
-    <language>en</language>
+    <language>en-ae</language>
+    <copyright>© ${NOW.getFullYear()} D6 Kitchens</copyright>
+    <image><url>${SITE}/images/og-d6kitchens.jpg</url><title>D6 Kitchens — Insights</title><link>${SITE}/insights/</link></image>
     <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>
 ${posts.length ? `    <lastBuildDate>${posts[0].date.toUTCString()}</lastBuildDate>\n` : ''}${posts.map(item).join('\n')}${posts.length ? '\n' : ''}  </channel>
 </rss>
 `;
 fs.writeFileSync(path.join(DIST, 'feed.xml'), feed);
-console.log(`Built dist/ with ${posts.length} published insight(s) → /insights/ and /feed.xml`);
+
+// ---------- sitemap + robots ----------
+const lastmod = d => d.toISOString().slice(0, 10);
+const urls = [
+  { loc: `${SITE}/`, lastmod: lastmod(NOW), priority: '1.0' },
+  { loc: `${SITE}/insights/`, lastmod: lastmod(posts[0]?.date || NOW), priority: '0.8' },
+  ...posts.map(p => ({ loc: p.url, lastmod: lastmod(p.updated ? new Date(p.updated) : p.date), priority: '0.7', image: p.image?.url })),
+];
+fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${urls.map(u => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod><priority>${u.priority}</priority>${u.image ? `<image:image><image:loc>${u.image}</image:loc></image:image>` : ''}</url>`).join('\n')}
+</urlset>
+`);
+fs.writeFileSync(path.join(DIST, 'robots.txt'), `# D6 Kitchens — search engines and AI assistants are welcome.
+User-agent: *
+Allow: /
+
+# AI search / answer engines (GEO)
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: ${SITE}/sitemap.xml
+`);
+// llms.txt: append the live list of insights to the hand-written summary
+const llmsPath = path.join(DIST, 'llms.txt');
+if (fs.existsSync(llmsPath)) fs.appendFileSync(llmsPath, `\n## Insights\n\n${posts.map(p => `- [${p.title}](${p.url}): ${p.description}`).join('\n')}\n`);
+console.log(`Built dist/ with ${posts.length} published insight(s) → /insights/, /feed.xml, /sitemap.xml, /robots.txt, /llms.txt`);
