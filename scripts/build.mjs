@@ -134,7 +134,7 @@ ${ogImage ? `<meta property="og:image" content="${ogImage}">\n` : ''}<link rel="
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{--ink:#1A1613;--paper:#FFFFFF;--paper-dim:#F6F5F3;--turmeric:#E8940A;--steel:#8A8480;--line-on-light:rgba(26,22,19,0.12);--maxw:1160px;}
+  :root{--ink:#2A1622;--paper:#FFF8EC;--paper-dim:#FBEBD0;--turmeric:#F2A900;--chili:#C8102E;--saffron:#FF7A1A;--coriander:#2F7D32;--brinjal:#4A1942;--steel:#7A5E58;--line-on-light:rgba(26,22,19,0.12);--maxw:1160px;}
   *{box-sizing:border-box;}
   body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.55;}
   h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-0.01em;margin:0;}
@@ -142,7 +142,8 @@ ${ogImage ? `<meta property="og:image" content="${ogImage}">\n` : ''}<link rel="
   ::selection{background:var(--turmeric);color:var(--ink);}
   a:focus-visible{outline:2px solid var(--turmeric);outline-offset:3px;}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
-  header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-on-light);}
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(255,248,236,0.95);backdrop-filter:blur(8px);}
+  header.nav::after{content:"";display:block;height:4px;background:linear-gradient(90deg,var(--chili) 0 20%,var(--saffron) 20% 40%,var(--turmeric) 40% 60%,var(--coriander) 60% 80%,var(--brinjal) 80% 100%);}
   .nav-inner{max-width:var(--maxw);margin:0 auto;padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;}
   .brandmark{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:600;font-size:20px;text-decoration:none;}
   .brandmark .dot{width:8px;height:8px;border-radius:50%;background:var(--turmeric);}
@@ -150,7 +151,7 @@ ${ogImage ? `<meta property="og:image" content="${ogImage}">\n` : ''}<link rel="
   nav.links a{text-decoration:none;color:var(--steel);transition:color .2s;}
   nav.links a:hover,nav.links a[aria-current]{color:var(--ink);}
   @media(max-width:760px){nav.links{display:none;}}
-  .nav-cta{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.05em;background:var(--turmeric);padding:8px 14px;border-radius:2px;text-decoration:none;white-space:nowrap;}
+  .nav-cta{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.05em;color:#fff;background:var(--chili);padding:8px 14px;border-radius:2px;text-decoration:none;white-space:nowrap;}
   main{padding:88px 0 120px;}
   .intro h1{font-size:clamp(36px,5vw,56px);line-height:1.05;}
   .intro p{color:var(--steel);max-width:52ch;margin:16px 0 0;font-size:17px;}

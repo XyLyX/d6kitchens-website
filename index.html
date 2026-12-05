@@ -351,6 +351,116 @@
   .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
   .reveal.in{opacity:1; transform:translateY(0);}
   @media (prefers-reduced-motion: reduce){ .reveal{opacity:1; transform:none; transition:none;} }
+
+  /* =========================================================
+     SPICE PALETTE — turmeric, red chilli, brinjal, saffron,
+     coriander, tamarind. Overrides the neutral base above.
+     ========================================================= */
+  :root{
+    --ink:#2A1622;
+    --paper:#FFF8EC;          /* warm cream */
+    --paper-dim:#FBEBD0;      /* toasted cream */
+    --turmeric:#F2A900;
+    --chili:#C8102E;          /* red chilli */
+    --brinjal:#4A1942;        /* aubergine */
+    --brinjal-deep:#33102E;
+    --saffron:#FF7A1A;
+    --coriander:#2F7D32;
+    --tamarind:#5A2E1B;
+    --capsicum:#2F7D32;
+    --curacao:#4A1942;
+    --pineapple:#FF7A1A;
+    --tint-chili:#FBD3CF;
+    --tint-turmeric:#FFE7A6;
+    --tint-capsicum:#D4ECC7;
+    --tint-curacao:#E7D3EA;
+    --tint-pineapple:#FFD9B8;
+    --steel:#7A5E58;
+  }
+  body{background:var(--paper);}
+  ::selection{background:var(--turmeric); color:var(--brinjal);}
+
+  /* nav: thin spice stripe under a cream bar */
+  header.nav{background:rgba(255,248,236,0.95); border-bottom:0;}
+  header.nav::after{
+    content:""; display:block; height:4px;
+    background:linear-gradient(90deg,var(--chili) 0 20%,var(--saffron) 20% 40%,var(--turmeric) 40% 60%,var(--coriander) 60% 80%,var(--brinjal) 80% 100%);
+  }
+  .brandmark .dot{background:var(--chili);}
+  nav.links a:hover{color:var(--chili);}
+  .nav-cta{background:var(--chili); color:#fff;}
+
+  /* hero: deep brinjal with turmeric + chilli accents */
+  .hero{
+    background:
+      radial-gradient(circle at 88% 12%, rgba(242,169,0,.28), transparent 42%),
+      radial-gradient(circle at 8% 95%, rgba(200,16,46,.35), transparent 45%),
+      var(--brinjal);
+    color:#FFF3DC; border-bottom:0;
+  }
+  .hero .eyebrow{color:var(--turmeric);}
+  .hero h1{color:#FFF3DC;}
+  .hero h1 em{color:var(--turmeric);}
+  .hero p.sub{color:#E9CFE0;}
+  .btn-primary{background:var(--turmeric); color:var(--brinjal); font-weight:600;}
+  .btn-primary:hover{background:var(--saffron); color:#fff;}
+  .hero .btn-ghost{border-color:rgba(255,243,220,.4); color:#FFF3DC;}
+  .hero .btn-ghost:hover{background:rgba(255,243,220,.08);}
+  .ticket{background:#FFFDF7; border-top:4px solid var(--chili); box-shadow:0 24px 50px rgba(0,0,0,.35);}
+  .ticket::after{background:radial-gradient(circle at 8px 0, transparent 9px, #FFFDF7 9.5px) 0 -9px / 18px 18px repeat-x;}
+
+  /* section labels and stats */
+  .section-label{color:var(--chili);}
+  .stat b{color:var(--chili);}
+  .stat:nth-child(2) b{color:var(--saffron);}
+  .stat:nth-child(3) b{color:var(--coriander);}
+  .stat:nth-child(4) b{color:var(--brinjal);}
+
+  /* brands: turmeric band, solid spice dockets */
+  .brands{background:var(--turmeric); border:0;}
+  .brands .section-label{color:var(--brinjal);}
+  .brands h2{color:var(--brinjal);}
+  .brands-note{color:var(--tamarind);}
+  .docket{box-shadow:0 2px 0 rgba(42,22,34,.15);}
+  .docket::before{height:6px;}
+  .docket-top .no{color:var(--brinjal);}
+  .docket p{color:#3A2530;}
+  .aromatics{background:#FFF3D1; border:0;}
+  .aromatics-copy .mono{color:var(--coriander);}
+
+  /* sourcing: toasted cream with coriander accents */
+  .sourcing{background:var(--paper-dim);}
+  .sourcing .section-label, .pillar .mono{color:var(--coriander);}
+
+  /* process: chilli-red band */
+  .process{background:var(--chili); color:#FFF3DC; border:0;}
+  .process .section-label{color:var(--turmeric);}
+  .process h2, .flow-step h4{color:#FFF3DC;}
+  .flow-step .mono, .flow-step:not(:last-child)::after{color:var(--turmeric);}
+  .flow-step p{color:#FFD9D2;}
+
+  /* build: saffron tint */
+  .build{background:#FFE3C7; border:0;}
+  .build .section-label{color:var(--saffron);}
+  .build-copy .brand-link{border-bottom-color:var(--saffron);}
+  .build-copy .brand-link:hover{color:var(--saffron);}
+
+  /* leadership */
+  .lead-tag, .lead-quote span{color:var(--brinjal);}
+  .lead-inner{border-color:rgba(74,25,66,.2);}
+
+  /* footer: brinjal-deep */
+  footer{background:var(--brinjal-deep); color:#FFF3DC; border:0;}
+  footer .section-label{color:var(--turmeric);}
+  .contact-copy h2{color:#FFF3DC;}
+  .contact-sub{color:#E3C8DA;}
+  .contact-email{color:var(--turmeric); border-bottom-color:var(--turmeric);}
+  .contact-block{border-bottom-color:rgba(255,243,220,.15);}
+  footer a{color:#FFF3DC;}
+  .form-row label{color:#E3C8DA;}
+  .form-row input, .form-row textarea{background:rgba(255,243,220,.08); border-color:rgba(255,243,220,.2); color:#FFF3DC;}
+  .form-note, .foot-bottom .mono, .foot-links{color:#CBAFC2;}
+  .foot-links a:hover{color:var(--turmeric);}
 </style>
 </head>
 <body>
