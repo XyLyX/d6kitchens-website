@@ -21,7 +21,7 @@ const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>
 const errors = [];
 const DEFAULT_OG = `${SITE}/images/og-d6kitchens.jpg`;
 const ORG = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'D6 Kitchens', url: `${SITE}/`, logo: `${SITE}/favicon.svg`, email: 'hello@d6kitchens.com', address: { '@type': 'PostalAddress', addressLocality: 'Dubai', addressCountry: 'AE' } };
-const AUTHOR = { '@type': 'Person', '@id': `${SITE}/#founder`, name: 'Navin Bhalla', jobTitle: 'Founder', url: 'https://www.linkedin.com/in/navvyn', sameAs: ['https://www.linkedin.com/in/navvyn'], worksFor: { '@id': `${SITE}/#org` } };
+const AUTHOR = { '@type': 'Person', '@id': `${SITE}/#founder`, name: 'Navvin S Bhalla', jobTitle: 'Founder', url: 'https://www.linkedin.com/in/navvyn', sameAs: ['https://www.linkedin.com/in/navvyn'], worksFor: { '@id': `${SITE}/#org` } };
 const ld = obj => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...obj }).replace(/</g, '\\u003c')}</script>`;
 
 // ---------- parse ----------
@@ -262,7 +262,7 @@ for (const p of posts) {
   fs.mkdirSync(path.join(OUT, p.slug), { recursive: true });
   fs.writeFileSync(path.join(OUT, p.slug, 'index.html'), page({
     title: `${p.title} — D6 Kitchens`, description: p.description, canonical: p.url, ogImage: p.image?.url,
-    type: 'article', author: 'Navin Bhalla', published: p.date.toISOString(), modified: p.updated ? new Date(p.updated).toISOString() : undefined,
+    type: 'article', author: 'Navvin S Bhalla', published: p.date.toISOString(), modified: p.updated ? new Date(p.updated).toISOString() : undefined,
     jsonld: [
       { '@type': 'Article', '@id': `${p.url}#article`, headline: p.title, description: p.description, url: p.url,
         mainEntityOfPage: p.url, image: p.image?.url || DEFAULT_OG, inLanguage: 'en',
@@ -274,7 +274,7 @@ for (const p of posts) {
         { '@type': 'ListItem', position: 3, name: p.title, item: p.url } ] },
     ],
     main: `<article>
-  <p class="meta"><time datetime="${p.date.toISOString()}">${displayDate(p.date)}</time> &nbsp;·&nbsp; By <a rel="author noopener" href="https://www.linkedin.com/in/navvyn" target="_blank">Navin Bhalla</a>, Founder</p>
+  <p class="meta"><time datetime="${p.date.toISOString()}">${displayDate(p.date)}</time> &nbsp;·&nbsp; By <a rel="author noopener" href="https://www.linkedin.com/in/navvyn" target="_blank">Navvin S Bhalla</a>, Founder</p>
   <h1>${esc(p.title)}</h1>
   <p class="lede">${esc(p.description)}</p>
   ${p.image ? `<figure><img src="${p.image.path || p.image.url}" alt="${esc(p.image.alt)}"></figure>` : ''}
@@ -292,7 +292,7 @@ const item = p => `    <item>
       <link>${p.url}</link>
       <guid isPermaLink="${p.guid === p.url}">${esc(p.guid)}</guid>
       <pubDate>${p.date.toUTCString()}</pubDate>
-      <dc:creator>Navin Bhalla</dc:creator>
+      <dc:creator>Navvin S Bhalla</dc:creator>
       <description>${esc(p.description)}</description>
       <content:encoded><![CDATA[${(p.image ? `<p><img src="${p.image.url}" alt="${esc(p.image.alt)}"></p>\n` : '') + p.html.replace(/src="\//g, `src="${SITE}/`).replace(/href="\//g, `href="${SITE}/`).replace(/]]>/g, ']]]]><![CDATA[>')}]]></content:encoded>
 ${p.image?.length ? `      <enclosure url="${p.image.url}" length="${p.image.length}" type="${p.image.type}"/>\n` : ''}${p.image ? `      <media:content url="${p.image.url}" medium="image"${p.image.type ? ` type="${p.image.type}"` : ''}/>\n` : ''}    </item>`;
